@@ -1,0 +1,14 @@
+[Defines]
+  INF_VERSION                    = 0x0001001A
+  BASE_NAME                      = AresPanelLib
+  FILE_GUID                      = 0a1f0a3c-6a43-4a0b-8c56-3f5b6893a7e5
+  MODULE_TYPE                    = BASE
+  VERSION_STRING                 = 1.0
+  LIBRARY_CLASS                  = AresPanelLib
+
+[Sources]
+  AresPanel.h
+  AresPanelLib.c
+
+[Packages]
+  MdePkg/MdePkg.dec

@@ -1,0 +1,47 @@
+; SPDX-License-Identifier: BSD-2-Clause-Patent
+[Version]
+Signature="$WINDOWS NT$"
+Class=HIDClass
+ClassGuid={745a17a0-74d3-11d0-b6fe-00a0c90f57da}
+Provider=%Provider%
+DriverVer=12/27/2026,0.1.0.0
+CatalogFile=AresTouchHid.cat
+PnpLockdown=1
+
+[Manufacturer]
+%Provider%=Models,NTarm64.10.0...22000
+[Models.NTarm64.10.0...22000]
+%Description%=Install,ACPI\ARES0001
+
+[DestinationDirs]
+DriverFiles=13
+[SourceDisksNames]
+1=%Disk%
+[SourceDisksFiles]
+AresTouchHid.sys=1
+[DriverFiles]
+AresTouchHid.sys
+
+[Install.NT]
+CopyFiles=DriverFiles
+[Install.NT.HW]
+AddReg=Filter
+[Filter]
+HKR,,"LowerFilters",0x00010008,"vhf"
+[Install.NT.Services]
+AddService=AresTouchHid,2,Service
+[Service]
+DisplayName=%Description%
+ServiceType=1
+StartType=3
+ErrorControl=1
+ServiceBinary=%13%\AresTouchHid.sys
+[Install.NT.Wdf]
+KmdfService=AresTouchHid,Wdf
+[Wdf]
+KmdfLibraryVersion=1.33
+
+[Strings]
+Provider="StardustSilicon"
+Description="ares touch screen (FT3658U via UEFI)"
+Disk="AresTouchHid"

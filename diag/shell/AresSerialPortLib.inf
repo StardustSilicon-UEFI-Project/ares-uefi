@@ -1,0 +1,18 @@
+[Defines]
+  INF_VERSION                    = 0x0001001A
+  BASE_NAME                      = AresSerialPortLib
+  FILE_GUID                      = 7b1c77de-3dc5-4b8c-a3b7-5c2a6893a7e5
+  MODULE_TYPE                    = BASE
+  VERSION_STRING                 = 1.0
+  LIBRARY_CLASS                  = SerialPortLib
+
+[Sources]
+  AresFont.h
+  AresPanel.h
+  AresSerialPortLib.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+
+[LibraryClasses]
+  AresPanelLib

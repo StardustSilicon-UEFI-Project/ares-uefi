@@ -1,0 +1,31 @@
+[Defines]
+  INF_VERSION                    = 0x0001001A
+  BASE_NAME                      = AresTouchDxe
+  FILE_GUID                      = 0b7de1c6-2a4f-4b83-9d15-7e60a3c25f91
+  MODULE_TYPE                    = DXE_RUNTIME_DRIVER
+  VERSION_STRING                 = 1.0
+  ENTRY_POINT                    = AresTouchEntry
+
+[Sources]
+  AresPanel.h
+  AresTouchBox.h
+  AresTouchDxe.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+
+[LibraryClasses]
+  BaseLib
+  BaseMemoryLib
+  DebugLib
+  UefiBootServicesTableLib
+  UefiDriverEntryPoint
+  UefiRuntimeLib
+  UefiRuntimeServicesTableLib
+
+[Guids]
+  gEfiEventVirtualAddressChangeGuid
+
+# The mailbox exists once AresPlatformDxe has installed GOP.
+[Depex]
+  gEfiVariableArchProtocolGuid AND gEfiRuntimeArchProtocolGuid AND gEfiGraphicsOutputProtocolGuid

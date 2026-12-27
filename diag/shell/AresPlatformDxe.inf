@@ -1,0 +1,55 @@
+[Defines]
+  INF_VERSION                    = 0x0001001A
+  BASE_NAME                      = AresPlatformDxe
+  FILE_GUID                      = c2f7a8d4-0f3e-4d0e-8a52-6c1d6893a7e5
+  MODULE_TYPE                    = DXE_DRIVER
+  VERSION_STRING                 = 1.0
+  ENTRY_POINT                    = AresPlatformEntry
+
+[Sources]
+  AresFont.h
+  AresGic.h
+  AresPanel.h
+  AresPlatformDxe.c
+  AresPump.c
+  AresPump.h
+  AresPumpEntry.S
+  AresTouch.h
+  AresTouchBox.h
+
+[Packages]
+  ArmPkg/ArmPkg.dec
+  MdePkg/MdePkg.dec
+  MdeModulePkg/MdeModulePkg.dec
+
+[LibraryClasses]
+  AresPanelLib
+  BaseMemoryLib
+  CacheMaintenanceLib
+  DebugLib
+  DevicePathLib
+  DxeServicesTableLib
+  FrameBufferBltLib
+  MemoryAllocationLib
+  PcdLib
+  PrintLib
+  UefiBootServicesTableLib
+  UefiDriverEntryPoint
+
+[Guids]
+  gEfiConsoleInDeviceGuid
+  gEdkiiPlatformHasAcpiGuid
+
+[Protocols]
+  gEfiCpuArchProtocolGuid
+  gEfiDevicePathProtocolGuid
+  gEfiGraphicsOutputProtocolGuid
+  gEfiLoadedImageProtocolGuid
+  gEfiSimpleTextInProtocolGuid
+
+[Pcd]
+  gArmTokenSpaceGuid.PcdGicDistributorBase
+  gArmTokenSpaceGuid.PcdGicRedistributorsBase
+
+[Depex]
+  gEfiTimerArchProtocolGuid AND gEfiCpuArchProtocolGuid

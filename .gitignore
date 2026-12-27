@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+out/
+BootShim/
+ares-p0/
+*.img
+*.fd
+*.dtb
+*.wim
+*.sys
+*.exe
+*.pfx
+*.cer

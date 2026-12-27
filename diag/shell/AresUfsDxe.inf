@@ -1,0 +1,36 @@
+[Defines]
+  INF_VERSION                    = 0x0001001A
+  BASE_NAME                      = AresUfsDxe
+  FILE_GUID                      = 5a0c3d5e-7f1b-4a0e-9b0f-3c6de5b1a274
+  MODULE_TYPE                    = DXE_DRIVER
+  VERSION_STRING                 = 1.0
+  ENTRY_POINT                    = AresUfsEntry
+
+[Sources]
+  AresPanel.h
+  AresUfs.h
+  AresUfsModel.h
+  AresUfsDxe.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+  MdeModulePkg/MdeModulePkg.dec
+
+[LibraryClasses]
+  AresPanelLib
+  BaseMemoryLib
+  CacheMaintenanceLib
+  DebugLib
+  IoLib
+  UefiBootServicesTableLib
+  UefiDriverEntryPoint
+
+[Protocols]
+  gEfiBlockIoProtocolGuid
+  gEfiCpuArchProtocolGuid
+  gEfiDevicePathProtocolGuid
+  gEfiGraphicsOutputProtocolGuid
+
+# After AresPlatformDxe: watchdog tick running and high memory published.
+[Depex]
+  gEfiCpuArchProtocolGuid AND gEfiGraphicsOutputProtocolGuid
